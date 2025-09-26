@@ -1,0 +1,170 @@
+<!-- Modern Home Page -->
+<div class="home-container">
+  <!-- Loading Screen -->
+  <div class="loading-screen" *ngIf="isLoading">
+    <app-advanced-loader type="spinner" size="large" text="Loading amazing products..."></app-advanced-loader>
+  </div>
+
+  <!-- Category Sidebar -->
+  <app-category-sidebar 
+    [categories]="categories" 
+    [isOpen]="sidebarOpen"
+    (categorySelected)="onCategorySelected($event)"
+    (sidebarToggle)="sidebarOpen = $event">
+  </app-category-sidebar>
+
+  <!-- Hero Section with Product Slider -->
+  <section class="hero-section" *ngIf="!isLoading">
+    <div class="container-wide">
+      <app-product-hero-slider 
+        [products]="heroProducts" 
+        [autoplay]="true"
+        [autoplayInterval]="6000">
+      </app-product-hero-slider>
+    </div>
+  </section>
+
+  <!-- Video Slider Section -->
+  <section class="video-section" *ngIf="!isLoading">
+    <div class="container-wide">
+      <app-video-slider 
+        [videos]="videos" 
+        title="Featured Product Videos"
+        [showControls]="true"
+        [autoplay]="true">
+      </app-video-slider>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-section" *ngIf="!isLoading">
+    <div class="container-wide">
+      <div class="section-header">
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-subtitle">Handpicked items just for you</p>
+      </div>
+      
+      <div class="products-grid">
+        <div 
+          *ngFor="let product of featuredProducts$ | async" 
+          class="product-card"
+          (click)="viewProduct(product)">
+          <div class="product-image">
+            <img [src]="product.thumbnail" [alt]="product.name">
+            <div class="product-badges">
+              <span *ngIf="product.isNew" class="badge badge-primary">New</span>
+              <span *ngIf="product.isBestseller" class="badge badge-success">Bestseller</span>
+              <span *ngIf="product.isOnSale" class="badge badge-error">Sale</span>
+            </div>
+            <div class="product-actions">
+              <button class="action-btn" (click)="addToWishlist(product); $event.stopPropagation()" 
+                      [class.active]="wishlistService.isInWishlist(product.id)">
+                <i class="fas fa-heart"></i>
+              </button>
+              <button class="action-btn" (click)="quickView(product); $event.stopPropagation()">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="action-btn" (click)="addToComparison(product); $event.stopPropagation()"
+                      [class.active]="isInComparison(product.id)"
+                      [disabled]="!canAddToComparison() && !isInComparison(product.id)">
+                <i class="fas fa-balance-scale"></i>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <div class="product-rating">
+              <div class="stars">
+                <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]"></i>
+              </div>
+              <span class="rating-count">({{ product.reviewCount }})</span>
+            </div>
+            <div class="product-price">
+              <span class="current-price">${{ product.price.toFixed(2) }}</span>
+              <span *ngIf="product.originalPrice" class="original-price">${{ product.originalPrice.toFixed(2) }}</span>
+              <span *ngIf="product.discount" class="discount">-{{ product.discount }}%</span>
+            </div>
+            <div class="product-shipping" *ngIf="product.shippingInfo">
+              <i class="fas fa-truck" *ngIf="product.shippingInfo.freeShipping"></i>
+              <span *ngIf="product.shippingInfo.freeShipping">Free shipping</span>
+              <span *ngIf="!product.shippingInfo.freeShipping">${{ product.shippingInfo.shippingCost }} shipping</span>
+            </div>
+            <button class="btn btn-primary btn-sm add-to-cart" (click)="addToCart(product, $event); $event.stopPropagation()">
+              <i class="fas fa-cart-plus"></i>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories-section">
+    <div class="container-wide">
+      <div class="section-header">
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-subtitle">Find what you're looking for</p>
+      </div>
+      
+      <div class="categories-grid">
+        <div 
+          *ngFor="let category of categories$ | async" 
+          class="category-card"
+          (click)="viewCategory(category)">
+          <div class="category-icon">
+            <i class="fas fa-tag"></i>
+          </div>
+          <h3 class="category-name">{{ category | titlecase }}</h3>
+          <p class="category-description">Shop {{ category }} products</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="container-wide">
+      <div class="newsletter-content">
+        <div class="newsletter-text">
+          <h2 class="newsletter-title">Stay Updated</h2>
+          <p class="newsletter-subtitle">Get the latest deals and product updates</p>
+        </div>
+        <div class="newsletter-form">
+          <input 
+            type="email" 
+            placeholder="Enter your email" 
+            class="form-input"
+            #emailInput>
+          <button class="btn btn-primary" (click)="subscribeNewsletter(emailInput.value)">
+            Subscribe
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Quick View Modal -->
+<app-quick-view 
+  [product]="quickViewProduct" 
+  [isOpen]="showQuickView" 
+  (close)="closeQuickView()">
+</app-quick-view>
+
+<!-- Product Comparison Modal -->
+<app-product-comparison 
+  [products]="comparisonProducts" 
+  [isOpen]="showComparison" 
+  (close)="closeComparison()"
+  (removeProduct)="removeFromComparison($event)">
+</app-product-comparison>
+
+<!-- Daily Deals Section -->
+<app-daily-deals></app-daily-deals>
+
+<!-- Recently Viewed Products -->
+<app-recently-viewed></app-recently-viewed>
+
+<!-- Cart Animation -->
+<app-cart-animation></app-cart-animation>

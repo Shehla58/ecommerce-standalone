@@ -1,0 +1,144 @@
+<div class="amazon-register-container">
+  <div class="register-wrapper">
+    <!-- Amazon Logo -->
+    <div class="amazon-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="logo">
+    </div>
+
+    <!-- Register Form -->
+    <div class="register-form-container">
+      <div class="form-header">
+        <h1 class="form-title">Create account</h1>
+      </div>
+
+      <form class="register-form" (ngSubmit)="onSubmit()" #registerForm="ngForm">
+        <div class="form-group">
+          <label for="name" class="form-label">Your name</label>
+          <input 
+            type="text" 
+            id="name"
+            name="name"
+            [(ngModel)]="name" 
+            class="form-input"
+            placeholder=""
+            required
+            #nameInput="ngModel"
+            [class.error]="nameInput.invalid && nameInput.touched">
+          <div class="error-message" *ngIf="nameInput.invalid && nameInput.touched">
+            <span *ngIf="nameInput.errors?.['required']">Enter your name</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <input 
+            type="email" 
+            id="email"
+            name="email"
+            [(ngModel)]="email" 
+            class="form-input"
+            placeholder=""
+            required
+            #emailInput="ngModel"
+            [class.error]="emailInput.invalid && emailInput.touched">
+          <div class="error-message" *ngIf="emailInput.invalid && emailInput.touched">
+            <span *ngIf="emailInput.errors?.['required']">Enter your email</span>
+            <span *ngIf="emailInput.errors?.['email']">Please enter a valid email address</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <div class="password-input-wrapper">
+            <input 
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              name="password"
+              [(ngModel)]="password" 
+              class="form-input"
+              placeholder=""
+              required
+              minlength="6"
+              #passwordInput="ngModel"
+              [class.error]="passwordInput.invalid && passwordInput.touched">
+            <button type="button" class="password-toggle" (click)="togglePasswordVisibility()">
+              <i class="fas" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+            </button>
+          </div>
+          <div class="error-message" *ngIf="passwordInput.invalid && passwordInput.touched">
+            <span *ngIf="passwordInput.errors?.['required']">Enter your password</span>
+            <span *ngIf="passwordInput.errors?.['minlength']">Password must be at least 6 characters</span>
+          </div>
+          <div class="password-requirements">
+            <div class="requirement" [class.valid]="password.length >= 6">
+              <i class="fas" [class.fa-check]="password.length >= 6" [class.fa-times]="password.length < 6"></i>
+              <span>At least 6 characters</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">Re-enter password</label>
+          <input 
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            id="confirmPassword"
+            name="confirmPassword"
+            [(ngModel)]="confirmPassword" 
+            class="form-input"
+            placeholder=""
+            required
+            #confirmPasswordInput="ngModel"
+            [class.error]="confirmPasswordInput.invalid && confirmPasswordInput.touched">
+          <div class="error-message" *ngIf="confirmPasswordInput.invalid && confirmPasswordInput.touched">
+            <span *ngIf="confirmPasswordInput.errors?.['required']">Re-enter your password</span>
+          </div>
+          <div class="error-message" *ngIf="password !== confirmPassword && confirmPassword.length > 0">
+            <span>Passwords do not match</span>
+          </div>
+        </div>
+
+        <button 
+          type="submit" 
+          class="amazon-button amazon-button-primary"
+          [disabled]="isLoading || registerForm.invalid || password !== confirmPassword">
+          <span *ngIf="!isLoading">Create your Amazon account</span>
+          <span *ngIf="isLoading" class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            Creating account...
+          </span>
+        </button>
+
+        <div class="form-divider">
+          <span>Already have an account?</span>
+        </div>
+
+        <button 
+          type="button" 
+          class="amazon-button amazon-button-secondary"
+          (click)="goToLogin()">
+          Sign in
+        </button>
+      </form>
+
+      <div class="form-footer">
+        <div class="terms-text">
+          By creating an account, you agree to Amazon's 
+          <a href="#" class="terms-link">Conditions of Use</a> and 
+          <a href="#" class="terms-link">Privacy Notice</a>.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="register-footer">
+      <div class="footer-links">
+        <a href="#" class="footer-link">Conditions of Use</a>
+        <a href="#" class="footer-link">Privacy Notice</a>
+        <a href="#" class="footer-link">Help</a>
+      </div>
+      <div class="footer-copyright">
+        © 1996-2024, Amazon.com, Inc. or its affiliates
+      </div>
+    </div>
+  </div>
+</div>

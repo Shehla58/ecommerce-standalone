@@ -1,0 +1,91 @@
+<div class="wishlist-container">
+  <div class="wishlist-header">
+    <h1>My Wishlist</h1>
+    <div class="wishlist-stats" *ngIf="wishlistItems.length > 0">
+      <span class="item-count">{{ wishlistItems.length }} item(s)</span>
+      <span class="total-value">Total Value: ${{ getTotalValue().toFixed(2) }}</span>
+    </div>
+  </div>
+
+  <div class="wishlist-actions" *ngIf="wishlistItems.length > 0">
+    <button class="clear-btn" (click)="clearWishlist()">Clear Wishlist</button>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p>Loading your wishlist...</p>
+  </div>
+
+  <div class="empty-wishlist" *ngIf="!isLoading && wishlistItems.length === 0">
+    <div class="empty-icon">💝</div>
+    <h2>Your wishlist is empty</h2>
+    <p>Start adding items you love to your wishlist!</p>
+    <button class="shop-btn" routerLink="/products">Start Shopping</button>
+  </div>
+
+  <div class="wishlist-grid" *ngIf="!isLoading && wishlistItems.length > 0">
+    <div class="wishlist-item" *ngFor="let item of wishlistItems">
+      <div class="item-image-container">
+        <img [src]="item.thumbnail" [alt]="item.name" class="item-image" (click)="viewProduct(item.id)">
+        <button class="remove-btn" (click)="removeFromWishlist(item.id)" title="Remove from wishlist">
+          ❌
+        </button>
+        <div class="item-badge" *ngIf="item.discount">
+          {{ item.discount }}% OFF
+        </div>
+      </div>
+      
+      <div class="item-details">
+        <h3 class="item-name" (click)="viewProduct(item.id)">{{ item.name }}</h3>
+        
+        <div class="item-rating" *ngIf="item.rating">
+          <div class="stars">
+            <span *ngFor="let star of [1,2,3,4,5]" 
+                  [class.filled]="star <= (item.rating.rate || 0)"
+                  class="star">⭐</span>
+          </div>
+          <span class="rating-text">({{ item.reviewCount || 0 }})</span>
+        </div>
+        
+        <div class="item-price">
+          <span class="current-price">${{ item.price.toFixed(2) }}</span>
+          <span class="original-price" *ngIf="item.originalPrice">
+            ${{ item.originalPrice.toFixed(2) }}
+          </span>
+        </div>
+        
+        <div class="item-availability">
+          <span [class.in-stock]="item.inStock" 
+                [class.out-of-stock]="!item.inStock">
+            {{ item.inStock ? 'In Stock' : 'Out of Stock' }}
+          </span>
+        </div>
+        
+        <div class="item-actions">
+          <button class="add-to-cart-btn" 
+                  (click)="addToCart(item)"
+                  [disabled]="!item.inStock">
+            <span class="btn-icon">🛒</span>
+            Add to Cart
+          </button>
+          <button class="view-btn" (click)="viewProduct(item.id)">
+            View Details
+          </button>
+        </div>
+        
+        <div class="item-meta">
+          <span class="added-date">Added to wishlist</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wishlist-footer" *ngIf="!isLoading && wishlistItems.length > 0">
+    <div class="footer-content">
+      <h3>Keep shopping!</h3>
+      <p>Discover more amazing products</p>
+      <button class="continue-shopping-btn" routerLink="/products">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+

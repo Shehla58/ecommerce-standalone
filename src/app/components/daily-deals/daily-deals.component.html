@@ -1,0 +1,101 @@
+<div class="daily-deals-container">
+  <!-- Flash Sales Section -->
+  <div class="deals-section flash-sales" *ngIf="getFlashSales().length > 0">
+    <div class="section-header">
+      <h2 class="section-title">
+        <i class="fas fa-bolt"></i>
+        Flash Sales
+        <span class="flash-badge">Limited Time</span>
+      </h2>
+      <div class="timer-display">
+        <i class="fas fa-clock"></i>
+        <span class="time-left">{{ timeLeft }}</span>
+      </div>
+    </div>
+
+    <div class="deals-carousel">
+      <button class="carousel-btn prev-btn" (click)="previousDeal()">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <div class="deals-slider">
+        <div class="deal-card flash-deal" *ngFor="let deal of getFlashSales(); let i = index" 
+             [class.active]="i === currentDealIndex"
+             (click)="goToDeal(deal)">
+          <div class="deal-badge">
+            <span class="discount-percentage">{{ deal.discountPercentage }}% OFF</span>
+            <span class="flash-label">FLASH SALE</span>
+          </div>
+          
+          <div class="product-image-container">
+            <img [src]="deal.product.thumbnail" [alt]="deal.product.name" class="product-image">
+            <div class="stock-indicator">
+              <div class="stock-bar">
+                <div class="stock-fill" [style.width.%]="getStockPercentage(deal)"></div>
+              </div>
+              <span class="stock-text">{{ deal.stockLeft }} left</span>
+            </div>
+          </div>
+
+          <div class="deal-info">
+            <h3 class="product-name">{{ deal.product.name }}</h3>
+            <div class="price-container">
+              <span class="original-price">${{ deal.originalPrice }}</span>
+              <span class="discount-price">${{ deal.discountPrice }}</span>
+            </div>
+            <div class="deal-timer">
+              <i class="fas fa-clock"></i>
+              <span>Ends in {{ timeLeft }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-btn next-btn" (click)="nextDeal()">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Daily Deals Section -->
+  <div class="deals-section daily-deals" *ngIf="getDailyDeals().length > 0">
+    <div class="section-header">
+      <h2 class="section-title">
+        <i class="fas fa-calendar-day"></i>
+        Today's Deals
+      </h2>
+      <a href="#" class="view-all-link">View All Deals</a>
+    </div>
+
+    <div class="deals-grid">
+      <div class="deal-card daily-deal" *ngFor="let deal of getDailyDeals()" (click)="goToDeal(deal)">
+        <div class="deal-badge">
+          <span class="discount-percentage">{{ deal.discountPercentage }}% OFF</span>
+        </div>
+        
+        <div class="product-image-container">
+          <img [src]="deal.product.thumbnail" [alt]="deal.product.name" class="product-image">
+        </div>
+
+        <div class="deal-info">
+          <h3 class="product-name">{{ deal.product.name }}</h3>
+          <div class="price-container">
+            <span class="original-price">${{ deal.originalPrice }}</span>
+            <span class="discount-price">${{ deal.discountPrice }}</span>
+          </div>
+          <div class="deal-meta">
+            <span class="category-badge">{{ deal.category }}</span>
+            <div class="rating" *ngIf="deal.product.rating">
+              <div class="stars">
+                <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]" 
+                   [class.filled]="star <= (deal.product.rating?.rate || 0)"></i>
+              </div>
+              <span class="rating-count">({{ deal.product.rating?.count || 0 }})</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

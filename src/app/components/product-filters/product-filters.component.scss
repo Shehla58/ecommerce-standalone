@@ -1,0 +1,370 @@
+.product-filters-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #e0e0e0;
+
+  .filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+
+    .filters-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      i {
+        color: #ff6b35;
+        font-size: 16px;
+      }
+
+      .active-count {
+        background: #ff6b35;
+        color: white;
+        font-size: 12px;
+        padding: 2px 6px;
+        border-radius: 10px;
+        font-weight: 500;
+      }
+    }
+
+    .clear-filters-btn {
+      background: none;
+      border: 1px solid #e0e0e0;
+      color: #666;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: #f8f9fa;
+        border-color: #ff6b35;
+        color: #ff6b35;
+      }
+
+      i {
+        font-size: 10px;
+      }
+    }
+  }
+
+  .filter-section {
+    margin-bottom: 25px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      i {
+        color: #ff6b35;
+        font-size: 12px;
+      }
+    }
+
+    .sort-select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      background: white;
+      font-size: 14px;
+      color: #333;
+      cursor: pointer;
+
+      &:focus {
+        outline: none;
+        border-color: #ff6b35;
+        box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.1);
+      }
+    }
+
+    .price-range {
+      .price-inputs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+
+        .price-input {
+          flex: 1;
+          padding: 8px 10px;
+          border: 1px solid #e0e0e0;
+          border-radius: 6px;
+          font-size: 14px;
+          text-align: center;
+
+          &:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.1);
+          }
+        }
+
+        .price-separator {
+          color: #666;
+          font-weight: 500;
+        }
+      }
+
+      .price-range-display {
+        font-size: 12px;
+        color: #666;
+        text-align: center;
+        font-weight: 500;
+      }
+    }
+
+    .checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .checkbox-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        padding: 4px 0;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: #f8f9fa;
+          border-radius: 4px;
+          padding: 4px 8px;
+          margin: 0 -8px;
+        }
+
+        input[type="checkbox"] {
+          width: 16px;
+          height: 16px;
+          accent-color: #ff6b35;
+          cursor: pointer;
+        }
+
+        .checkbox-label {
+          font-size: 14px;
+          color: #333;
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          flex: 1;
+
+          i {
+            color: #ff6b35;
+            font-size: 12px;
+          }
+        }
+      }
+    }
+
+    .rating-filters {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .rating-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        padding: 4px 0;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: #f8f9fa;
+          border-radius: 4px;
+          padding: 4px 8px;
+          margin: 0 -8px;
+        }
+
+        input[type="checkbox"] {
+          width: 16px;
+          height: 16px;
+          accent-color: #ff6b35;
+          cursor: pointer;
+        }
+
+        .rating-stars {
+          display: flex;
+          gap: 2px;
+
+          i {
+            font-size: 12px;
+            color: #ddd;
+
+            &.filled {
+              color: #ffc107;
+            }
+          }
+        }
+
+        .rating-text {
+          font-size: 14px;
+          color: #333;
+        }
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .product-filters-container {
+    padding: 15px;
+    margin-bottom: 15px;
+
+    .filters-header {
+      margin-bottom: 15px;
+      padding-bottom: 12px;
+
+      .filters-title {
+        font-size: 16px;
+      }
+    }
+
+    .filter-section {
+      margin-bottom: 20px;
+
+      .section-title {
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      .price-range {
+        .price-inputs {
+          .price-input {
+            padding: 6px 8px;
+            font-size: 13px;
+          }
+        }
+      }
+
+      .checkbox-list {
+        .checkbox-item {
+          .checkbox-label {
+            font-size: 13px;
+          }
+        }
+      }
+
+      .rating-filters {
+        .rating-item {
+          .rating-text {
+            font-size: 13px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .product-filters-container {
+    background: #2d2d2d;
+    border-color: #555;
+
+    .filters-header {
+      border-bottom-color: #555;
+
+      .filters-title {
+        color: #fff;
+      }
+
+      .clear-filters-btn {
+        background: #3d3d3d;
+        border-color: #555;
+        color: #ccc;
+
+        &:hover {
+          background: #4d4d4d;
+          border-color: #ff6b35;
+          color: #ff6b35;
+        }
+      }
+    }
+
+    .filter-section {
+      .section-title {
+        color: #fff;
+      }
+
+      .sort-select {
+        background: #3d3d3d;
+        border-color: #555;
+        color: #fff;
+
+        &:focus {
+          border-color: #ff6b35;
+        }
+      }
+
+      .price-range {
+        .price-inputs {
+          .price-input {
+            background: #3d3d3d;
+            border-color: #555;
+            color: #fff;
+
+            &:focus {
+              border-color: #ff6b35;
+            }
+          }
+        }
+
+        .price-range-display {
+          color: #ccc;
+        }
+      }
+
+      .checkbox-list {
+        .checkbox-item {
+          &:hover {
+            background: #3d3d3d;
+          }
+
+          .checkbox-label {
+            color: #fff;
+          }
+        }
+      }
+
+      .rating-filters {
+        .rating-item {
+          &:hover {
+            background: #3d3d3d;
+          }
+
+          .rating-text {
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+}
+

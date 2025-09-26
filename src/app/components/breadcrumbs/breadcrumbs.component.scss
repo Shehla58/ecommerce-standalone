@@ -1,0 +1,251 @@
+.breadcrumbs {
+  background: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 12px 20px;
+  margin-bottom: 20px;
+
+  .breadcrumb-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    .breadcrumb-item {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+
+      &.home-item {
+        .home-link {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          color: #ff6b35;
+          text-decoration: none;
+          font-weight: 500;
+          transition: color 0.3s ease;
+
+          &:hover {
+            color: #e55a2b;
+            text-decoration: underline;
+          }
+
+          i {
+            font-size: 12px;
+          }
+
+          span {
+            font-size: 14px;
+          }
+        }
+      }
+
+      .breadcrumb-separator {
+        color: #999;
+        margin: 0 8px;
+        font-weight: 500;
+        user-select: none;
+      }
+
+      .breadcrumb-link {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #0066cc;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &:hover {
+          color: #ff6b35;
+          text-decoration: underline;
+        }
+
+        i {
+          font-size: 12px;
+          flex-shrink: 0;
+        }
+
+        span {
+          font-size: 14px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+
+      .breadcrumb-text {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #666;
+        font-weight: 500;
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &.active {
+          color: #333;
+          font-weight: 600;
+        }
+
+        i {
+          font-size: 12px;
+          flex-shrink: 0;
+        }
+
+        span {
+          font-size: 14px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+
+      &.ellipsis {
+        .breadcrumb-text {
+          color: #999;
+          font-weight: 400;
+          cursor: default;
+        }
+      }
+
+      &.active {
+        .breadcrumb-text {
+          color: #333;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .breadcrumbs {
+    padding: 10px 15px;
+    margin-bottom: 15px;
+
+    .breadcrumb-list {
+      .breadcrumb-item {
+        font-size: 13px;
+
+        .breadcrumb-separator {
+          margin: 0 6px;
+        }
+
+        .breadcrumb-link,
+        .breadcrumb-text {
+          max-width: 120px;
+
+          span {
+            font-size: 13px;
+          }
+
+          i {
+            font-size: 11px;
+          }
+        }
+
+        &.home-item {
+          .home-link {
+            span {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .breadcrumbs {
+    padding: 8px 12px;
+
+    .breadcrumb-list {
+      .breadcrumb-item {
+        font-size: 12px;
+
+        .breadcrumb-separator {
+          margin: 0 4px;
+        }
+
+        .breadcrumb-link,
+        .breadcrumb-text {
+          max-width: 80px;
+
+          span {
+            font-size: 12px;
+          }
+
+          i {
+            font-size: 10px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .breadcrumbs {
+    background: #3d3d3d;
+    border-bottom-color: #555;
+
+    .breadcrumb-list {
+      .breadcrumb-item {
+        &.home-item {
+          .home-link {
+            color: #ff6b35;
+
+            &:hover {
+              color: #e55a2b;
+            }
+          }
+        }
+
+        .breadcrumb-separator {
+          color: #999;
+        }
+
+        .breadcrumb-link {
+          color: #66b3ff;
+
+          &:hover {
+            color: #ff6b35;
+          }
+        }
+
+        .breadcrumb-text {
+          color: #ccc;
+
+          &.active {
+            color: #fff;
+          }
+        }
+
+        &.ellipsis {
+          .breadcrumb-text {
+            color: #999;
+          }
+        }
+
+        &.active {
+          .breadcrumb-text {
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+}

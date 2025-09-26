@@ -1,0 +1,156 @@
+<div class="product-filters-container" *ngIf="showFilters">
+  <div class="filters-header">
+    <h3 class="filters-title">
+      <i class="fas fa-filter"></i>
+      Filters
+      <span class="active-count" *ngIf="getActiveFiltersCount() > 0">
+        ({{ getActiveFiltersCount() }})
+      </span>
+    </h3>
+    <button class="clear-filters-btn" (click)="clearFilters()" *ngIf="getActiveFiltersCount() > 0">
+      <i class="fas fa-times"></i>
+      Clear All
+    </button>
+  </div>
+
+  <!-- Sort Options -->
+  <div class="filter-section">
+    <h4 class="section-title">
+      <i class="fas fa-sort"></i>
+      Sort By
+    </h4>
+    <select [(ngModel)]="selectedSort" (change)="onSortChange()" class="sort-select">
+      <option *ngFor="let option of sortOptions" [value]="option.value">
+        {{ option.label }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Price Range -->
+  <div class="filter-section">
+    <h4 class="section-title">
+      <i class="fas fa-dollar-sign"></i>
+      Price Range
+    </h4>
+    <div class="price-range">
+      <div class="price-inputs">
+        <input 
+          type="number" 
+          [(ngModel)]="filters.priceRange.min" 
+          (ngModelChange)="onPriceRangeChange()"
+          [min]="minPrice"
+          [max]="maxPrice"
+          placeholder="Min"
+          class="price-input">
+        <span class="price-separator">-</span>
+        <input 
+          type="number" 
+          [(ngModel)]="filters.priceRange.max" 
+          (ngModelChange)="onPriceRangeChange()"
+          [min]="minPrice"
+          [max]="maxPrice"
+          placeholder="Max"
+          class="price-input">
+      </div>
+      <div class="price-range-display">
+        ${{ filters.priceRange.min }} - ${{ filters.priceRange.max }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Brands -->
+  <div class="filter-section" *ngIf="availableBrands.length > 0">
+    <h4 class="section-title">
+      <i class="fas fa-tags"></i>
+      Brands
+    </h4>
+    <div class="checkbox-list">
+      <label class="checkbox-item" *ngFor="let brand of availableBrands">
+        <input 
+          type="checkbox" 
+          [checked]="filters.brands.includes(brand)"
+          (change)="onBrandChange(brand, $event.target.checked)">
+        <span class="checkbox-label">{{ brand }}</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="filter-section" *ngIf="availableCategories.length > 0">
+    <h4 class="section-title">
+      <i class="fas fa-th-large"></i>
+      Categories
+    </h4>
+    <div class="checkbox-list">
+      <label class="checkbox-item" *ngFor="let category of availableCategories">
+        <input 
+          type="checkbox" 
+          [checked]="filters.categories.includes(category)"
+          (change)="onCategoryChange(category, $event.target.checked)">
+        <span class="checkbox-label">{{ category }}</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Ratings -->
+  <div class="filter-section">
+    <h4 class="section-title">
+      <i class="fas fa-star"></i>
+      Customer Rating
+    </h4>
+    <div class="rating-filters">
+      <label class="rating-item" *ngFor="let rating of [5, 4, 3, 2, 1]">
+        <input 
+          type="checkbox" 
+          [checked]="filters.ratings.includes(rating)"
+          (change)="onRatingChange(rating, $event.target.checked)">
+        <div class="rating-stars">
+          <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]" 
+             [class.filled]="star <= rating"></i>
+        </div>
+        <span class="rating-text">& Up</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Additional Filters -->
+  <div class="filter-section">
+    <h4 class="section-title">
+      <i class="fas fa-cog"></i>
+      Additional Filters
+    </h4>
+    <div class="checkbox-list">
+      <label class="checkbox-item">
+        <input 
+          type="checkbox" 
+          [(ngModel)]="filters.inStock"
+          (change)="onStockChange($event.target.checked)">
+        <span class="checkbox-label">
+          <i class="fas fa-check-circle"></i>
+          In Stock Only
+        </span>
+      </label>
+      <label class="checkbox-item">
+        <input 
+          type="checkbox" 
+          [(ngModel)]="filters.onSale"
+          (change)="onSaleChange($event.target.checked)">
+        <span class="checkbox-label">
+          <i class="fas fa-percentage"></i>
+          On Sale
+        </span>
+      </label>
+      <label class="checkbox-item">
+        <input 
+          type="checkbox" 
+          [(ngModel)]="filters.freeShipping"
+          (change)="onShippingChange($event.target.checked)">
+        <span class="checkbox-label">
+          <i class="fas fa-truck"></i>
+          Free Shipping
+        </span>
+      </label>
+    </div>
+  </div>
+</div>
+

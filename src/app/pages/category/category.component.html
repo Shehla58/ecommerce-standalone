@@ -1,0 +1,48 @@
+<div class="category-container">
+  <!-- Breadcrumbs -->
+  <app-breadcrumbs 
+    [items]="breadcrumbs" 
+    (breadcrumbClick)="onBreadcrumbClick($event)">
+  </app-breadcrumbs>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container-wide">
+      <h1 class="page-title">{{ categoryName | titlecase }}</h1>
+      <p class="page-subtitle">{{ totalItems }} products in this category</p>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products-section">
+    <div class="container-wide">
+      <app-product-grid
+        *ngIf="paginatedProducts$ | async as products"
+        [products]="products"
+        [totalItems]="totalItems"
+        [currentPage]="currentPage"
+        [itemsPerPage]="itemsPerPage"
+        [showPagination]="true"
+        [gridColumns]="4"
+        (pageChange)="onPageChange($event)"
+        (itemsPerPageChange)="onItemsPerPageChange($event)"
+        (productClick)="onProductClick($event)"
+        (addToCart)="onAddToCart($event)"
+        (addToWishlist)="onAddToWishlist($event)"
+        (addToComparison)="onAddToComparison($event)">
+      </app-product-grid>
+
+      <!-- No Products Message -->
+      <div class="no-products" *ngIf="(paginatedProducts$ | async)?.length === 0">
+        <div class="no-products-content">
+          <i class="fas fa-search"></i>
+          <h3>No products found in this category</h3>
+          <p>Try browsing other categories</p>
+          <button class="btn btn-primary" routerLink="/products">
+            Browse All Products
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

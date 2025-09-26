@@ -1,0 +1,12 @@
+<div class="cart-animation-overlay" *ngIf="currentAnimation">
+  <div class="cart-animation-container">
+    <div class="product-fly-animation" 
+         [class.animate]="currentAnimation.isAnimating">
+      <img [src]="currentAnimation.productImage" 
+           [alt]="currentAnimation.productName"
+           class="product-image">
+      <div class="product-name">{{ currentAnimation.productName }}</div>
+      <div class="added-text">Added to Cart!</div>
+    </div>
+  </div>
+</div>

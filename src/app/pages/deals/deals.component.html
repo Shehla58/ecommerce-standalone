@@ -1,0 +1,144 @@
+<div class="deals-container">
+  <!-- Page Header -->
+  <div class="deals-header">
+    <div class="container-wide">
+      <h1 class="page-title">Today's Deals</h1>
+      <p class="page-subtitle">Limited time offers and exclusive deals</p>
+    </div>
+  </div>
+
+  <!-- Flash Sales Section -->
+  <div class="flash-sales-section">
+    <div class="container-wide">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-bolt"></i>
+          Flash Sales
+          <span class="flash-badge">Limited Time</span>
+        </h2>
+        <div class="timer-display">
+          <i class="fas fa-clock"></i>
+          <span class="time-left">23:45:12</span>
+        </div>
+      </div>
+
+      <div class="flash-sales-grid" *ngIf="flashSales$ | async as flashSales">
+        <div 
+          class="flash-sale-card" 
+          *ngFor="let product of flashSales"
+          [routerLink]="['/product', product.id]">
+          <div class="product-image-container">
+            <img [src]="product.thumbnail" [alt]="product.name" class="product-image">
+            <div class="discount-badge">
+              -{{ getDiscountPercentage(product) }}%
+            </div>
+            <div class="stock-indicator">
+              <div class="stock-bar">
+                <div class="stock-fill" [style.width.%]="Math.random() * 100"></div>
+              </div>
+              <span class="stock-text">{{ Math.floor(Math.random() * 50) + 10 }} left</span>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <div class="price-container">
+              <span class="original-price">${{ product.originalPrice || product.price * 1.5 }}</span>
+              <span class="discount-price">${{ product.price }}</span>
+            </div>
+            <div class="deal-timer">
+              <i class="fas fa-clock"></i>
+              <span>Ends in 23:45:12</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Deals Section -->
+  <div class="daily-deals-section">
+    <div class="container-wide">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-calendar-day"></i>
+          Daily Deals
+        </h2>
+      </div>
+
+      <div class="daily-deals-grid" *ngIf="dailyDeals$ | async as dailyDeals">
+        <div 
+          class="daily-deal-card" 
+          *ngFor="let product of dailyDeals"
+          [routerLink]="['/product', product.id]">
+          <div class="product-image-container">
+            <img [src]="product.thumbnail" [alt]="product.name" class="product-image">
+            <div class="discount-badge">
+              -{{ getDiscountPercentage(product) }}%
+            </div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <div class="product-rating" *ngIf="product.rating">
+              <div class="stars">
+                <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]" 
+                   [class.filled]="star <= (product.rating?.rate || 0)"></i>
+              </div>
+              <span class="rating-count">({{ product.rating?.count || 0 }})</span>
+            </div>
+            <div class="price-container">
+              <span class="original-price">${{ product.originalPrice || product.price * 1.3 }}</span>
+              <span class="discount-price">${{ product.price }}</span>
+            </div>
+            <div class="shipping-info" *ngIf="product.shippingInfo?.freeShipping">
+              <i class="fas fa-truck"></i>
+              <span>FREE delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Deals Section -->
+  <div class="all-deals-section">
+    <div class="container-wide">
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fas fa-tags"></i>
+          All Deals
+        </h2>
+      </div>
+
+      <div class="all-deals-grid" *ngIf="deals$ | async as deals">
+        <div 
+          class="deal-card" 
+          *ngFor="let product of deals"
+          [routerLink]="['/product', product.id]">
+          <div class="product-image-container">
+            <img [src]="product.thumbnail" [alt]="product.name" class="product-image">
+            <div class="discount-badge">
+              -{{ getDiscountPercentage(product) }}%
+            </div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <div class="price-container">
+              <span class="original-price">${{ product.originalPrice || product.price * 1.2 }}</span>
+              <span class="discount-price">${{ product.price }}</span>
+            </div>
+            <div class="deal-meta">
+              <span class="category-badge">{{ product.category }}</span>
+              <div class="rating" *ngIf="product.rating">
+                <div class="stars">
+                  <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]" 
+                     [class.filled]="star <= (product.rating?.rate || 0)"></i>
+                </div>
+                <span class="rating-count">({{ product.rating?.count || 0 }})</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

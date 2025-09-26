@@ -1,0 +1,48 @@
+<div class="recently-viewed-section" *ngIf="recentlyViewedProducts.length > 0">
+  <div class="section-header">
+    <h2 class="section-title">
+      <i class="fas fa-history"></i>
+      Recently Viewed
+    </h2>
+    <button class="clear-all-btn" (click)="clearAll()" title="Clear all">
+      <i class="fas fa-trash"></i>
+    </button>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-item" 
+         *ngFor="let product of recentlyViewedProducts" 
+         (click)="viewProduct(product)">
+      <div class="product-image-container">
+        <img [src]="product.thumbnail" 
+             [alt]="product.name" 
+             class="product-image"
+             loading="lazy">
+        <button class="remove-btn" 
+                (click)="removeProduct(product.id, $event)"
+                title="Remove from recently viewed">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="product-info">
+        <h3 class="product-name">{{ product.name }}</h3>
+        <div class="product-price">
+          <span class="current-price">${{ product.price }}</span>
+          <span class="original-price" *ngIf="product.originalPrice && product.originalPrice > product.price">
+            ${{ product.originalPrice }}
+          </span>
+        </div>
+        <div class="product-rating" *ngIf="product.rating">
+          <div class="stars">
+            <i class="fas fa-star" 
+               *ngFor="let star of [1,2,3,4,5]" 
+               [class.filled]="star <= (product.rating?.rate || 0)"></i>
+          </div>
+          <span class="rating-count">({{ product.rating?.count || 0 }})</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

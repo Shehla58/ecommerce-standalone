@@ -1,0 +1,100 @@
+<div class="product-hero-slider" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
+  <div class="slider-container">
+    <!-- Main Product Display -->
+    <div class="main-product" *ngIf="products[currentIndex]">
+      <div class="product-content">
+        <div class="product-info">
+          <div class="product-badges">
+            <span class="badge new-badge" *ngIf="products[currentIndex].isNew">NEW</span>
+            <span class="badge sale-badge" *ngIf="products[currentIndex].isOnSale">SALE</span>
+            <span class="badge bestseller-badge" *ngIf="products[currentIndex].isBestseller">BESTSELLER</span>
+          </div>
+          
+          <h2 class="product-title">{{ products[currentIndex].name }}</h2>
+          <p class="product-description">{{ products[currentIndex].description }}</p>
+          
+          <div class="product-rating" *ngIf="products[currentIndex].rating">
+            <div class="stars">
+              <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]" 
+                 [class.filled]="star <= (products[currentIndex].rating?.rate || 0)"></i>
+            </div>
+            <span class="rating-text">{{ products[currentIndex].rating?.rate || 0 }} ({{ products[currentIndex].rating?.count || 0 }} reviews)</span>
+          </div>
+
+          <div class="product-price">
+            <span class="current-price">${{ products[currentIndex].price.toFixed(2) }}</span>
+            <span class="original-price" *ngIf="products[currentIndex].originalPrice">
+              ${{ products[currentIndex].originalPrice!.toFixed(2) }}
+            </span>
+            <span class="discount" *ngIf="products[currentIndex].discount">
+              Save {{ products[currentIndex].discount }}%
+            </span>
+          </div>
+
+          <div class="product-actions">
+            <button class="btn btn-primary" (click)="viewProduct(products[currentIndex])">
+              <i class="fas fa-eye"></i>
+              View Product
+            </button>
+            <button class="btn btn-secondary" (click)="addToCart(products[currentIndex])">
+              <i class="fas fa-shopping-cart"></i>
+              Add to Cart
+            </button>
+          </div>
+
+          <div class="product-features" *ngIf="products[currentIndex].features">
+            <ul>
+              <li *ngFor="let feature of products[currentIndex].features">{{ feature }}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="product-media">
+          <div class="product-image-container">
+            <img [src]="products[currentIndex].thumbnail" 
+                 [alt]="products[currentIndex].name" 
+                 class="product-image">
+            
+            <!-- Product Video Overlay (if available) -->
+            <div class="video-overlay" *ngIf="products[currentIndex].videoUrl">
+              <button class="play-video-btn">
+                <i class="fas fa-play"></i>
+                <span>Watch Product Video</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Gallery Thumbnails -->
+          <div class="product-gallery" *ngIf="products[currentIndex].images && products[currentIndex].images!.length > 1">
+            <div class="gallery-thumbnail" 
+                 *ngFor="let image of products[currentIndex].images; let i = index"
+                 [class.active]="i === 0">
+              <img [src]="image" [alt]="products[currentIndex].name + ' ' + (i + 1)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="slider-controls" *ngIf="products.length > 1">
+      <button class="control-btn prev-btn" (click)="previousSlide()">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="control-btn next-btn" (click)="nextSlide()">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Product Indicators -->
+    <div class="product-indicators" *ngIf="products.length > 1">
+      <button class="indicator" 
+              *ngFor="let product of products; let i = index"
+              [class.active]="i === currentIndex"
+              (click)="goToSlide(i)">
+        <img [src]="product.thumbnail" [alt]="product.name" class="indicator-image">
+        <span class="indicator-name">{{ product.name }}</span>
+      </button>
+    </div>
+  </div>
+</div>

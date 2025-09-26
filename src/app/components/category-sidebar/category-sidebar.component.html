@@ -1,0 +1,42 @@
+<div class="category-sidebar" [class.open]="isOpen">
+  <div class="sidebar-overlay" (click)="closeSidebar()" *ngIf="isOpen"></div>
+  
+  <div class="sidebar-content">
+    <div class="sidebar-header">
+      <h3>All Categories</h3>
+      <button class="close-btn" (click)="closeSidebar()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="categories-list">
+      <div class="category-item" *ngFor="let category of categories">
+        <div class="category-main" (click)="toggleCategory(category)">
+          <div class="category-info">
+            <i [class]="category.icon" class="category-icon"></i>
+            <span class="category-name">{{ category.name }}</span>
+            <span class="product-count" *ngIf="category.productCount">
+              ({{ category.productCount }})
+            </span>
+          </div>
+          <i class="fas fa-chevron-right expand-icon" 
+             [class.rotated]="category.isExpanded"></i>
+        </div>
+
+        <div class="subcategories" *ngIf="category.children && category.isExpanded">
+          <div class="subcategory-item" 
+               *ngFor="let subcategory of category.children"
+               (click)="selectCategory(subcategory)">
+            <i [class]="subcategory.icon" class="subcategory-icon"></i>
+            <span class="subcategory-name">{{ subcategory.name }}</span>
+            <span class="subcategory-count" *ngIf="subcategory.productCount">
+              ({{ subcategory.productCount }})
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

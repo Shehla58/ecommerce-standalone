@@ -1,0 +1,37 @@
+<div class="admin-container">
+  <h1>Admin Dashboard</h1>
+  
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Total Products</h3>
+      <p class="stat-number">{{ totalProducts }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Total Orders</h3>
+      <p class="stat-number">{{ totalOrders }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Total Revenue</h3>
+      <p class="stat-number">${{ totalRevenue.toFixed(2) }}</p>
+    </div>
+  </div>
+  
+  <div class="admin-sections">
+    <div class="admin-section">
+      <h2>Product Management</h2>
+      <div class="products-list" *ngIf="products$ | async as products">
+        <div class="product-item" *ngFor="let product of products.slice(0, 5)">
+          <img [src]="product.thumbnail" [alt]="product.name" class="product-thumb">
+          <div class="product-info">
+            <h4>{{ product.name }}</h4>
+            <p>${{ product.price }}</p>
+          </div>
+          <div class="product-actions">
+            <button class="edit-btn">Edit</button>
+            <button class="delete-btn">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

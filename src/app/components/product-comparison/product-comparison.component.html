@@ -1,0 +1,85 @@
+<div class="comparison-modal" *ngIf="isOpen" (click)="onBackdropClick($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Product Comparison</h2>
+      <button class="close-btn" (click)="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="comparison-table" *ngIf="products.length > 0">
+      <div class="table-header">
+        <div class="feature-column">Features</div>
+        <div class="product-column" *ngFor="let product of products">
+          <div class="product-card">
+            <button class="remove-btn" (click)="removeFromComparison(product.id)">
+              <i class="fas fa-times"></i>
+            </button>
+            <div class="product-image">
+              <img [src]="product.thumbnail" [alt]="product.name">
+              <div class="product-badges">
+                <span *ngIf="product.isNew" class="badge badge-primary">New</span>
+                <span *ngIf="product.isBestseller" class="badge badge-success">Bestseller</span>
+                <span *ngIf="product.isOnSale" class="badge badge-error">Sale</span>
+              </div>
+            </div>
+            <h3 class="product-name">{{ product.name }}</h3>
+            <div class="product-actions">
+              <button 
+                class="btn btn-primary btn-sm"
+                (click)="addToCart(product)"
+                [class.in-cart]="isInCart(product.id)">
+                <i class="fas fa-cart-plus"></i>
+                {{ isInCart(product.id) ? 'In Cart' : 'Add to Cart' }}
+              </button>
+              <button 
+                class="btn btn-outline btn-sm"
+                (click)="addToWishlist(product)"
+                [class.in-wishlist]="isInWishlist(product.id)">
+                <i class="fas fa-heart"></i>
+                {{ isInWishlist(product.id) ? 'In Wishlist' : 'Wishlist' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="table-body">
+        <div class="feature-row" *ngFor="let feature of comparisonFeatures">
+          <div class="feature-label">{{ getFeatureLabel(feature) }}</div>
+          <div class="feature-value" *ngFor="let product of products">
+            <div class="value-content">
+              <span *ngIf="feature === 'rating' && product.rating" class="rating-display">
+                <div class="stars">
+                  <i 
+                    class="fas fa-star" 
+                    *ngFor="let star of [1,2,3,4,5]"
+                    [class.filled]="star <= product.rating.rate">
+                  </i>
+                </div>
+                <span class="rating-text">{{ product.rating.rate }} ({{ product.rating.count }})</span>
+              </span>
+              <span *ngIf="feature === 'price'" class="price-display">
+                <span class="current-price">${{ product.price.toFixed(2) }}</span>
+                <span *ngIf="product.originalPrice" class="original-price">
+                  ${{ product.originalPrice.toFixed(2) }}
+                </span>
+                <span *ngIf="product.discount" class="discount">-{{ product.discount }}%</span>
+              </span>
+              <span *ngIf="feature !== 'rating' && feature !== 'price'">
+                {{ getFeatureValue(product, feature) }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="empty-state" *ngIf="products.length === 0">
+      <i class="fas fa-balance-scale"></i>
+      <h3>No Products to Compare</h3>
+      <p>Add products to compare their features and specifications.</p>
+    </div>
+  </div>
+</div>
+

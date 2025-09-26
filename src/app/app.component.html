@@ -1,0 +1,442 @@
+<!-- Modern Amazon-Style Header -->
+<header class="header">
+  <!-- Top Bar -->
+  <div class="header-top">
+    <div class="container-wide">
+      <div class="header-top-content">
+        <!-- Delivery Info -->
+        <div class="delivery-info" (click)="changeDeliveryLocation()">
+          <i class="fas fa-map-marker-alt"></i>
+          <div class="delivery-text">
+            <span class="delivery-label">Deliver to</span>
+            <span class="delivery-location">{{ deliveryLocation }}</span>
+          </div>
+        </div>
+        
+        <!-- Top Links -->
+        <div class="top-links">
+          <a routerLink="/demo" class="top-link">Live Demo</a>
+          <a href="#" class="top-link" (click)="showTodaysDeals()">Today's Deals</a>
+          <a href="#" class="top-link" (click)="openCustomerService()">Customer Service</a>
+          <a href="#" class="top-link" (click)="openRegistry()">Registry</a>
+          <a href="#" class="top-link" (click)="openGiftCards()">Gift Cards</a>
+          <a href="#" class="top-link" (click)="openSell()">Sell</a>
+        </div>
+        
+        <!-- Auth Section -->
+        <div class="auth-section">
+          <ng-container *ngIf="isLoggedIn$ | async; else loggedOut">
+            <div class="account-dropdown">
+              <button class="account-button" (click)="toggleAccountMenu()">
+                <span class="account-label">Hello, {{ currentUserName }}</span>
+                <span class="account-menu">Account & Lists</span>
+                <i class="fas fa-chevron-down" [class.rotated]="showAccountMenu"></i>
+              </button>
+              <div class="account-menu-dropdown" [class.show]="showAccountMenu">
+                <a routerLink="/profile" class="dropdown-item">
+                  <i class="fas fa-user"></i>
+                  Your Profile
+                </a>
+                <a routerLink="/orders" class="dropdown-item">
+                  <i class="fas fa-box"></i>
+                  Your Orders
+                </a>
+                <a routerLink="/wishlist" class="dropdown-item">
+                  <i class="fas fa-heart"></i>
+                  Your Wishlist
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item" (click)="logout()">
+                  <i class="fas fa-sign-out-alt"></i>
+                  Sign Out
+                </a>
+              </div>
+            </div>
+            <a routerLink="/orders" class="orders-link">
+              <span class="orders-label">Returns</span>
+              <span class="orders-menu">& Orders</span>
+            </a>
+            <a routerLink="/wishlist" class="wishlist-link">
+              <i class="fas fa-heart"></i>
+              <span class="wishlist-count" *ngIf="wishlistCount$ | async as count">{{ count }}</span>
+            </a>
+            <a routerLink="/cart" class="cart-link">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count" *ngIf="cartItemCount$ | async as count">{{ count }}</span>
+            </a>
+          </ng-container>
+          <ng-template #loggedOut>
+            <div class="account-dropdown">
+              <button class="account-button" (click)="toggleAccountMenu()">
+                <span class="account-label">Hello, Sign in</span>
+                <span class="account-menu">Account & Lists</span>
+                <i class="fas fa-chevron-down" [class.rotated]="showAccountMenu"></i>
+              </button>
+              <div class="account-menu-dropdown" [class.show]="showAccountMenu">
+                <a routerLink="/login" class="dropdown-item">
+                  <i class="fas fa-sign-in-alt"></i>
+                  Sign In
+                </a>
+                <a routerLink="/register" class="dropdown-item">
+                  <i class="fas fa-user-plus"></i>
+                  Create Account
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                  <i class="fas fa-gift"></i>
+                  New Customer?
+                </a>
+              </div>
+            </div>
+            <a routerLink="/orders" class="orders-link">
+              <span class="orders-label">Returns</span>
+              <span class="orders-menu">& Orders</span>
+            </a>
+            <a routerLink="/wishlist" class="wishlist-link">
+              <i class="fas fa-heart"></i>
+              <span class="wishlist-count" *ngIf="wishlistCount$ | async as count">{{ count }}</span>
+            </a>
+            <a routerLink="/cart" class="cart-link">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count" *ngIf="cartItemCount$ | async as count">{{ count }}</span>
+            </a>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <nav class="navbar">
+    <div class="container-wide">
+      <div class="navbar-content">
+        <!-- Logo -->
+        <a routerLink="/" class="logo" (click)="closeMobileMenu()">
+          <div class="logo-icon">
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <span class="logo-text">ShopEasy</span>
+        </a>
+
+        <!-- All Categories Dropdown -->
+        <div class="all-categories">
+          <button class="all-categories-btn" (click)="toggleCategorySidebar()">
+            <i class="fas fa-bars"></i>
+            <span>All</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="categories-dropdown" [class.show]="categorySidebarOpen">
+            <div class="category-section">
+              <h3>Shop by Department</h3>
+              <a routerLink="/category/electronics" (click)="closeCategorySidebar()">
+                <i class="fas fa-laptop"></i>
+                Electronics
+              </a>
+              <a routerLink="/category/jewelery" (click)="closeCategorySidebar()">
+                <i class="fas fa-gem"></i>
+                Jewelry
+              </a>
+              <a routerLink="/category/men's clothing" (click)="closeCategorySidebar()">
+                <i class="fas fa-male"></i>
+                Men's Clothing
+              </a>
+              <a routerLink="/category/women's clothing" (click)="closeCategorySidebar()">
+                <i class="fas fa-female"></i>
+                Women's Clothing
+              </a>
+              <a routerLink="/category/sports" (click)="closeCategorySidebar()">
+                <i class="fas fa-dumbbell"></i>
+                Sports & Outdoors
+              </a>
+              <a routerLink="/category/books" (click)="closeCategorySidebar()">
+                <i class="fas fa-book"></i>
+                Books
+              </a>
+              <a routerLink="/category/health" (click)="closeCategorySidebar()">
+                <i class="fas fa-heartbeat"></i>
+                Health & Personal Care
+              </a>
+              <a routerLink="/category/photography" (click)="closeCategorySidebar()">
+                <i class="fas fa-camera"></i>
+                Photography
+              </a>
+              <a routerLink="/category/gaming" (click)="closeCategorySidebar()">
+                <i class="fas fa-gamepad"></i>
+                Gaming
+              </a>
+              <a routerLink="/category/fitness" (click)="closeCategorySidebar()">
+                <i class="fas fa-running"></i>
+                Fitness
+              </a>
+              <a routerLink="/category/home" (click)="closeCategorySidebar()">
+                <i class="fas fa-home"></i>
+                Home & Garden
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+          <div class="search-bar">
+            <div class="search-categories">
+              <select class="search-category-select">
+                <option>All Categories</option>
+                <option>Electronics</option>
+                <option>Jewelry</option>
+                <option>Men's Clothing</option>
+                <option>Women's Clothing</option>
+                <option>Sports & Outdoors</option>
+                <option>Books</option>
+                <option>Health & Personal Care</option>
+                <option>Photography</option>
+                <option>Gaming</option>
+                <option>Fitness</option>
+                <option>Home & Garden</option>
+              </select>
+            </div>
+            <app-search-autocomplete 
+              placeholder="Search Amazon"
+              (search)="onSearch($event)"
+              (suggestionClick)="onSuggestionClick($event)">
+            </app-search-autocomplete>
+          </div>
+          
+          <!-- Search Results -->
+          <div class="search-results" *ngIf="showSearchResults && searchResults.length > 0">
+            <div class="search-results-header">
+              <span>Search Results</span>
+              <button (click)="clearSearch()" class="clear-search">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <div class="search-results-list">
+              <div 
+                *ngFor="let product of searchResults" 
+                class="search-result-item"
+                (click)="selectSearchResult(product)">
+                <img [src]="product.thumbnail" [alt]="product.name" class="search-result-image">
+                <div class="search-result-info">
+                  <h4 class="search-result-name">{{ product.name }}</h4>
+                  <div class="search-result-rating">
+                    <div class="stars">
+                      <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]"></i>
+                    </div>
+                    <span class="rating-count">({{ product.rating }})</span>
+                  </div>
+                  <p class="search-result-price">${{ product.price.toFixed(2) }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="nav-actions">
+          <!-- Language -->
+          <div class="language-selector">
+            <button class="language-btn">
+              <i class="fas fa-globe"></i>
+              <span>EN</span>
+            </button>
+          </div>
+
+          <!-- Account -->
+          <div class="account-dropdown">
+            <button class="account-btn">
+              <span class="account-label">Hello, Sign in</span>
+              <span class="account-menu">Account & Lists</span>
+            </button>
+          </div>
+
+          <!-- Returns -->
+          <a routerLink="/orders" class="returns-link">
+            <span class="returns-label">Returns</span>
+            <span class="returns-menu">& Orders</span>
+          </a>
+
+          <!-- Cart -->
+          <a routerLink="/cart" class="cart-link" (click)="closeMobileMenu()">
+            <div class="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count" *ngIf="cartItemCount$ | async as count">{{ count }}</span>
+            </div>
+            <span class="cart-label">Cart</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" (click)="toggleMobileMenu()">
+          <span class="hamburger-line" [class.active]="isMobileMenuOpen"></span>
+          <span class="hamburger-line" [class.active]="isMobileMenuOpen"></span>
+          <span class="hamburger-line" [class.active]="isMobileMenuOpen"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Categories Bar -->
+  <div class="categories-bar">
+    <div class="container-wide">
+      <div class="categories-content">
+        <a routerLink="/products" class="category-link" (click)="closeMobileMenu()">
+          <i class="fas fa-th-large"></i>
+          All Products
+        </a>
+        <a 
+          *ngFor="let category of categories$ | async" 
+          [routerLink]="['/category', category]"
+          (click)="navigateToCategory(category)"
+          class="category-link">
+          <i class="fas fa-tag"></i>
+          {{ category | titlecase }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" [class.active]="isMobileMenuOpen" (click)="closeMobileMenu()"></div>
+  
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" [class.active]="isMobileMenuOpen">
+    <div class="mobile-menu-content">
+      <div class="mobile-menu-header">
+        <h3>Menu</h3>
+        <button (click)="closeMobileMenu()" class="close-mobile-menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="mobile-menu-links">
+        <a routerLink="/products" (click)="closeMobileMenu()" class="mobile-menu-link">
+          <i class="fas fa-th-large"></i>
+          All Products
+        </a>
+        <a 
+          *ngFor="let category of categories$ | async" 
+          [routerLink]="['/category', category]"
+          (click)="navigateToCategory(category)"
+          class="mobile-menu-link">
+          <i class="fas fa-tag"></i>
+          {{ category | titlecase }}
+        </a>
+        <a routerLink="/wishlist" (click)="closeMobileMenu()" class="mobile-menu-link">
+          <i class="fas fa-heart"></i>
+          Wishlist
+        </a>
+        <a routerLink="/cart" (click)="closeMobileMenu()" class="mobile-menu-link">
+          <i class="fas fa-shopping-cart"></i>
+          Cart
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Modern Footer -->
+<footer class="footer">
+  <!-- Back to Top -->
+  <div class="back-to-top">
+    <button (click)="scrollToTop()" class="back-to-top-btn">
+      <i class="fas fa-arrow-up"></i>
+      <span>Back to top</span>
+    </button>
+  </div>
+
+  <!-- Footer Content -->
+  <div class="footer-content">
+    <div class="container-wide">
+      <div class="footer-sections">
+        <!-- Get to Know Us -->
+        <div class="footer-section">
+          <h3>Get to Know Us</h3>
+          <ul>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">About ShopEasy</a></li>
+            <li><a href="#">Investor Relations</a></li>
+            <li><a href="#">ShopEasy Devices</a></li>
+            <li><a href="#">ShopEasy Science</a></li>
+          </ul>
+        </div>
+
+        <!-- Make Money with Us -->
+        <div class="footer-section">
+          <h3>Make Money with Us</h3>
+          <ul>
+            <li><a href="#">Sell products on ShopEasy</a></li>
+            <li><a href="#">Sell on ShopEasy Business</a></li>
+            <li><a href="#">Sell apps on ShopEasy</a></li>
+            <li><a href="#">Become an Affiliate</a></li>
+            <li><a href="#">Advertise Your Products</a></li>
+            <li><a href="#">Self-Publish with Us</a></li>
+            <li><a href="#">Host an ShopEasy Hub</a></li>
+          </ul>
+        </div>
+
+        <!-- ShopEasy Payment Products -->
+        <div class="footer-section">
+          <h3>ShopEasy Payment Products</h3>
+          <ul>
+            <li><a href="#">ShopEasy Business Card</a></li>
+            <li><a href="#">Shop with Points</a></li>
+            <li><a href="#">Reload Your Balance</a></li>
+            <li><a href="#">ShopEasy Currency Converter</a></li>
+          </ul>
+        </div>
+
+        <!-- Let Us Help You -->
+        <div class="footer-section">
+          <h3>Let Us Help You</h3>
+          <ul>
+            <li><a href="#">ShopEasy and COVID-19</a></li>
+            <li><a href="#">Your Account</a></li>
+            <li><a href="#">Your Orders</a></li>
+            <li><a href="#">Shipping Rates & Policies</a></li>
+            <li><a href="#">Returns & Replacements</a></li>
+            <li><a href="#">Manage Your Content and Devices</a></li>
+            <li><a href="#">ShopEasy Assistant</a></li>
+            <li><a href="#">Help</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <div class="container-wide">
+      <!-- Logo and Language -->
+      <div class="footer-logo-section">
+        <div class="footer-logo">
+          <i class="fas fa-shopping-bag"></i>
+          <span>ShopEasy</span>
+        </div>
+        <div class="footer-language">
+          <button class="language-btn">
+            <i class="fas fa-globe"></i>
+            <span>English</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Country Selection -->
+      <div class="footer-country">
+        <div class="country-section">
+          <span class="country-label">ShopEasy.com, Inc. or its affiliates</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Notification Component -->
+<app-notification></app-notification>
+
+<!-- Cart Animation Component -->
+<app-cart-animation></app-cart-animation>

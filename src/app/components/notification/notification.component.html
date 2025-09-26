@@ -1,0 +1,21 @@
+<!-- Modern Notification Component -->
+<div class="notification-container">
+  <div 
+    *ngFor="let notification of notifications$ | async" 
+    class="notification"
+    [class]="'notification-' + notification.type"
+    [@slideInRight]>
+    <div class="notification-icon">
+      <i class="fas" [ngClass]="getIconClass(notification.type)"></i>
+    </div>
+    <div class="notification-content">
+      <h4 class="notification-title">{{ notification.title }}</h4>
+      <p class="notification-message">{{ notification.message }}</p>
+    </div>
+    <button class="notification-close" (click)="removeNotification(notification.id)">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>
+
+

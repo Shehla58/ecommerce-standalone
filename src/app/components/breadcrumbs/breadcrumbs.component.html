@@ -1,0 +1,45 @@
+<nav class="breadcrumbs" *ngIf="items.length > 0">
+  <ol class="breadcrumb-list">
+    <!-- Home Link -->
+    <li class="breadcrumb-item home-item" *ngIf="showHome">
+      <a 
+        href="/" 
+        class="breadcrumb-link home-link"
+        (click)="$event.preventDefault(); onBreadcrumbClick({label: 'Home', url: '/'})">
+        <i [class]="homeIcon"></i>
+        <span>Home</span>
+      </a>
+    </li>
+
+    <!-- Breadcrumb Items -->
+    <li 
+      class="breadcrumb-item" 
+      *ngFor="let item of getDisplayItems(); let i = index; let last = last"
+      [class.active]="item.active"
+      [class.ellipsis]="item.label === '...'">
+      
+      <!-- Separator -->
+      <span class="breadcrumb-separator" *ngIf="i > 0 || showHome">
+        {{ separator }}
+      </span>
+
+      <!-- Breadcrumb Link/Text -->
+      <a 
+        *ngIf="isClickable(item)"
+        [href]="item.url"
+        class="breadcrumb-link"
+        (click)="$event.preventDefault(); onBreadcrumbClick(item)">
+        <i *ngIf="item.icon" [class]="item.icon"></i>
+        <span>{{ item.label }}</span>
+      </a>
+
+      <span 
+        *ngIf="!isClickable(item)"
+        class="breadcrumb-text"
+        [class.active]="item.active">
+        <i *ngIf="item.icon" [class]="item.icon"></i>
+        <span>{{ item.label }}</span>
+      </span>
+    </li>
+  </ol>
+</nav>

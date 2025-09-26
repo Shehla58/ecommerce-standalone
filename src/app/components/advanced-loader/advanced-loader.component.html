@@ -1,0 +1,47 @@
+<div class="loader-container" [class]="'loader-' + type + ' loader-' + size">
+  <div class="loader-content">
+    <div class="loader-animation" [style.--loader-color]="color">
+      <!-- Spinner -->
+      <div class="spinner" *ngIf="type === 'spinner'">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+      </div>
+
+      <!-- Dots -->
+      <div class="dots" *ngIf="type === 'dots'">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <!-- Pulse -->
+      <div class="pulse" *ngIf="type === 'pulse'">
+        <div class="pulse-circle"></div>
+        <div class="pulse-circle"></div>
+        <div class="pulse-circle"></div>
+      </div>
+
+      <!-- Wave -->
+      <div class="wave" *ngIf="type === 'wave'">
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+        <div class="wave-bar"></div>
+      </div>
+
+      <!-- Bounce -->
+      <div class="bounce" *ngIf="type === 'bounce'">
+        <div class="bounce-dot"></div>
+        <div class="bounce-dot"></div>
+        <div class="bounce-dot"></div>
+      </div>
+    </div>
+    
+    <div class="loader-text" *ngIf="text">{{ text }}</div>
+  </div>
+</div>
+
+

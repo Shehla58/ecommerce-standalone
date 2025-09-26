@@ -1,0 +1,106 @@
+<div class="video-slider-container">
+  <div class="slider-header">
+    <h2 class="slider-title">{{ title }}</h2>
+    <div class="slider-controls" *ngIf="showControls">
+      <button class="control-btn prev-btn" (click)="previousVideo()" [disabled]="videos.length <= 1">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="control-btn next-btn" (click)="nextVideo()" [disabled]="videos.length <= 1">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="video-main-container">
+    <div class="main-video" *ngIf="currentVideo">
+      <div class="video-wrapper">
+        <video 
+          #mainVideo
+          [src]="currentVideo.videoUrl" 
+          [poster]="currentVideo.thumbnail"
+          (loadeddata)="onVideoLoaded($event)"
+          (ended)="onVideoEnded()"
+          class="main-video-player"
+          preload="metadata">
+        </video>
+        
+        <div class="video-overlay" *ngIf="!isPlaying">
+          <button class="play-button" (click)="playVideo(currentVideo)">
+            <i class="fas fa-play"></i>
+          </button>
+        </div>
+
+        <div class="video-info-overlay">
+          <div class="video-badges">
+            <span class="badge live-badge" *ngIf="currentVideo.isLive">LIVE</span>
+            <span class="badge duration-badge">{{ currentVideo.duration }}</span>
+          </div>
+          
+          <div class="video-stats">
+            <span class="stat" *ngIf="currentVideo.views">
+              <i class="fas fa-eye"></i> {{ formatNumber(currentVideo.views) }}
+            </span>
+            <span class="stat" *ngIf="currentVideo.likes">
+              <i class="fas fa-heart"></i> {{ formatNumber(currentVideo.likes) }}
+            </span>
+          </div>
+        </div>
+
+        <div class="video-controls" *ngIf="isPlaying">
+          <button class="control-btn pause-btn" (click)="pauseVideo()">
+            <i class="fas fa-pause"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="video-details">
+        <h3 class="video-title">{{ currentVideo.title }}</h3>
+        <p class="video-description">{{ currentVideo.description }}</p>
+        <div class="video-actions">
+          <button class="action-btn primary" (click)="viewProduct(currentVideo.productId!)" *ngIf="currentVideo.productId">
+            <i class="fas fa-shopping-cart"></i> View Product
+          </button>
+          <button class="action-btn secondary">
+            <i class="fas fa-share"></i> Share
+          </button>
+          <button class="action-btn secondary">
+            <i class="fas fa-heart"></i> Like
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-thumbnails" *ngIf="videos.length > 1">
+      <div 
+        class="thumbnail-item" 
+        *ngFor="let video of videos; let i = index"
+        [class.active]="i === currentIndex"
+        (click)="goToVideo(i)">
+        <div class="thumbnail-wrapper">
+          <img [src]="video.thumbnail" [alt]="video.title" class="thumbnail-image">
+          <div class="thumbnail-overlay">
+            <span class="thumbnail-duration">{{ video.duration }}</span>
+            <button class="thumbnail-play">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+        </div>
+        <div class="thumbnail-info">
+          <h4 class="thumbnail-title">{{ video.title }}</h4>
+          <span class="thumbnail-category">{{ video.category }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slider-indicators" *ngIf="videos.length > 1">
+    <button 
+      class="indicator" 
+      *ngFor="let video of videos; let i = index"
+      [class.active]="i === currentIndex"
+      (click)="goToVideo(i)">
+    </button>
+  </div>
+</div>
+
+

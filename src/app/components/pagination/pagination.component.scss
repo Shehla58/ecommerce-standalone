@@ -1,0 +1,300 @@
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 20px;
+  background: white;
+
+  .items-per-page {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    .items-info {
+      font-size: 14px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .items-per-page-selector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #333;
+
+      label {
+        font-weight: 500;
+      }
+
+      .items-select {
+        padding: 6px 8px;
+        border: 1px solid #d5d5d5;
+        border-radius: 4px;
+        background: white;
+        font-size: 14px;
+        color: #333;
+        cursor: pointer;
+        transition: border-color 0.3s ease;
+
+        &:focus {
+          outline: none;
+          border-color: #ff6b35;
+          box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.1);
+        }
+
+        &:hover {
+          border-color: #999;
+        }
+      }
+
+      span {
+        color: #666;
+      }
+    }
+  }
+
+  .pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    .pagination-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 40px;
+      padding: 8px 12px;
+      border: 1px solid #d5d5d5;
+      background: white;
+      color: #333;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 4px;
+      text-decoration: none;
+
+      &:hover:not(:disabled) {
+        background: #f8f9fa;
+        border-color: #999;
+        color: #ff6b35;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      &.active {
+        background: #ff6b35;
+        border-color: #ff6b35;
+        color: white;
+        font-weight: 600;
+
+        &:hover {
+          background: #e55a2b;
+          border-color: #e55a2b;
+        }
+      }
+
+      &.ellipsis {
+        cursor: default;
+        border: none;
+        background: transparent;
+
+        &:hover {
+          background: transparent;
+          border: none;
+          color: #333;
+        }
+      }
+
+      i {
+        font-size: 12px;
+      }
+
+      span {
+        margin: 0 4px;
+      }
+
+      // Specific button styles
+      &.first-btn,
+      &.last-btn {
+        min-width: 40px;
+        padding: 8px;
+
+        i {
+          font-size: 14px;
+        }
+      }
+
+      &.prev-btn,
+      &.next-btn {
+        padding: 8px 16px;
+        font-weight: 600;
+
+        i {
+          font-size: 12px;
+        }
+      }
+
+      &.page-btn {
+        min-width: 40px;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .page-info {
+    .page-text {
+      font-size: 14px;
+      color: #666;
+      font-weight: 500;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .pagination-container {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 0;
+
+    .items-per-page {
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+
+      .items-per-page-selector {
+        font-size: 13px;
+      }
+    }
+
+    .pagination-controls {
+      .pagination-btn {
+        min-width: 35px;
+        height: 35px;
+        font-size: 13px;
+
+        &.prev-btn,
+        &.next-btn {
+          padding: 6px 12px;
+
+          span {
+            display: none;
+          }
+        }
+
+        &.first-btn,
+        &.last-btn {
+          min-width: 35px;
+          padding: 6px;
+        }
+      }
+    }
+
+    .page-info {
+      .page-text {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination-container {
+    .pagination-controls {
+      .pagination-btn {
+        min-width: 32px;
+        height: 32px;
+        font-size: 12px;
+
+        &.page-btn {
+          min-width: 32px;
+        }
+      }
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .pagination-container {
+    background: #2d2d2d;
+    border-top-color: #555;
+
+    .items-per-page {
+      .items-info {
+        color: #ccc;
+      }
+
+      .items-per-page-selector {
+        color: #fff;
+
+        .items-select {
+          background: #3d3d3d;
+          border-color: #555;
+          color: #fff;
+
+          &:focus {
+            border-color: #ff6b35;
+          }
+
+          &:hover {
+            border-color: #777;
+          }
+        }
+
+        span {
+          color: #ccc;
+        }
+      }
+    }
+
+    .pagination-controls {
+      .pagination-btn {
+        background: #3d3d3d;
+        border-color: #555;
+        color: #fff;
+
+        &:hover:not(:disabled) {
+          background: #4d4d4d;
+          border-color: #777;
+          color: #ff6b35;
+        }
+
+        &.active {
+          background: #ff6b35;
+          border-color: #ff6b35;
+          color: white;
+
+          &:hover {
+            background: #e55a2b;
+            border-color: #e55a2b;
+          }
+        }
+
+        &.ellipsis {
+          background: transparent;
+          color: #ccc;
+
+          &:hover {
+            background: transparent;
+            color: #ccc;
+          }
+        }
+      }
+    }
+
+    .page-info {
+      .page-text {
+        color: #ccc;
+      }
+    }
+  }
+}

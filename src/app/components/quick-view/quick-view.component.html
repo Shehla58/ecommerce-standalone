@@ -1,0 +1,139 @@
+<div class="quick-view-modal" *ngIf="isOpen && product" (click)="onBackdropClick($event)">
+  <div class="modal-content">
+    <button class="close-btn" (click)="closeModal()">
+      <i class="fas fa-times"></i>
+    </button>
+    
+    <div class="product-details">
+      <div class="product-images">
+        <div class="main-image">
+          <img [src]="currentImage" [alt]="product.name">
+          <div class="image-badges">
+            <span *ngIf="product.isNew" class="badge badge-primary">New</span>
+            <span *ngIf="product.isBestseller" class="badge badge-success">Bestseller</span>
+            <span *ngIf="product.isOnSale" class="badge badge-error">Sale</span>
+          </div>
+        </div>
+        
+        <div class="thumbnail-images" *ngIf="product.images && product.images.length > 1">
+          <div 
+            *ngFor="let image of product.images; let i = index"
+            class="thumbnail"
+            [class.active]="i === selectedImageIndex"
+            (click)="selectImage(i)">
+            <img [src]="image" [alt]="product.name">
+          </div>
+        </div>
+      </div>
+      
+      <div class="product-info">
+        <h2 class="product-title">{{ product.name }}</h2>
+        
+        <div class="product-rating">
+          <div class="stars">
+            <i 
+              class="fas fa-star" 
+              *ngFor="let star of [1,2,3,4,5]"
+              [class.filled]="star <= (product.rating?.rate || 0)">
+            </i>
+          </div>
+          <span class="rating-text">
+            {{ product.rating?.rate || 0 }} ({{ product.rating?.count || 0 }} reviews)
+          </span>
+        </div>
+        
+        <div class="product-price">
+          <span class="current-price">${{ product.price.toFixed(2) }}</span>
+          <span *ngIf="product.originalPrice" class="original-price">
+            ${{ product.originalPrice.toFixed(2) }}
+          </span>
+          <span *ngIf="product.discount" class="discount">-{{ product.discount }}%</span>
+        </div>
+        
+        <div class="product-description" *ngIf="product.description">
+          <p>{{ product.description }}</p>
+        </div>
+        
+        <div class="product-options">
+          <!-- Size Selection -->
+          <div class="option-group" *ngIf="product.sizes && product.sizes.length > 0">
+            <label>Size:</label>
+            <div class="size-options">
+              <button 
+                *ngFor="let size of product.sizes"
+                class="size-btn"
+                [class.selected]="size === selectedSize"
+                (click)="selectedSize = size">
+                {{ size }}
+              </button>
+            </div>
+          </div>
+          
+          <!-- Color Selection -->
+          <div class="option-group" *ngIf="product.colors && product.colors.length > 0">
+            <label>Color:</label>
+            <div class="color-options">
+              <button 
+                *ngFor="let color of product.colors"
+                class="color-btn"
+                [class.selected]="color === selectedColor"
+                [style.background-color]="color"
+                (click)="selectedColor = color">
+              </button>
+            </div>
+          </div>
+          
+          <!-- Quantity Selection -->
+          <div class="option-group">
+            <label>Quantity:</label>
+            <div class="quantity-selector">
+              <button class="qty-btn" (click)="decreaseQuantity()">-</button>
+              <span class="quantity">{{ quantity }}</span>
+              <button class="qty-btn" (click)="increaseQuantity()">+</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="product-actions">
+          <button 
+            class="btn btn-primary add-to-cart"
+            (click)="addToCart()"
+            [class.in-cart]="isInCart">
+            <i class="fas fa-cart-plus"></i>
+            {{ isInCart ? 'In Cart' : 'Add to Cart' }}
+          </button>
+          
+          <button 
+            class="btn btn-outline wishlist-btn"
+            (click)="addToWishlist()"
+            [class.in-wishlist]="isInWishlist">
+            <i class="fas fa-heart"></i>
+            {{ isInWishlist ? 'In Wishlist' : 'Add to Wishlist' }}
+          </button>
+        </div>
+        
+        <div class="product-features" *ngIf="product.features && product.features.length > 0">
+          <h4>Key Features:</h4>
+          <ul>
+            <li *ngFor="let feature of product.features">{{ feature }}</li>
+          </ul>
+        </div>
+        
+        <div class="shipping-info" *ngIf="product.shippingInfo">
+          <div class="shipping-item">
+            <i class="fas fa-truck"></i>
+            <span *ngIf="product.shippingInfo.freeShipping">Free shipping</span>
+            <span *ngIf="!product.shippingInfo.freeShipping">
+              ${{ product.shippingInfo.shippingCost }} shipping
+            </span>
+          </div>
+          <div class="shipping-item">
+            <i class="fas fa-clock"></i>
+            <span>Estimated delivery: {{ product.shippingInfo.estimatedDays }} days</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,99 @@
+<!-- Modern Products Page -->
+<div class="products-container">
+  <!-- Breadcrumbs -->
+  <app-breadcrumbs 
+    [items]="breadcrumbs" 
+    (breadcrumbClick)="onBreadcrumbClick($event)">
+  </app-breadcrumbs>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container-wide">
+      <h1 class="page-title">All Products</h1>
+      <p class="page-subtitle">Discover our complete collection</p>
+    </div>
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="filters-section">
+    <div class="container-wide">
+      <div class="filters-content">
+        <!-- Search Bar -->
+        <div class="search-filter">
+          <div class="search-input-group">
+            <i class="fas fa-search"></i>
+            <input 
+              type="text" 
+              [(ngModel)]="searchQuery"
+              (keyup.enter)="onSearch()"
+              placeholder="Search products..."
+              class="form-input">
+            <button class="btn btn-primary" (click)="onSearch()">Search</button>
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-filter">
+          <select 
+            [(ngModel)]="selectedCategory" 
+            (change)="onCategoryChange(selectedCategory)"
+            class="form-select">
+            <option value="">All Categories</option>
+            <option *ngFor="let category of categories$ | async" [value]="category">
+              {{ category | titlecase }}
+            </option>
+          </select>
+        </div>
+
+        <!-- Results Count -->
+        <div class="results-count">
+          <span>{{ totalItems }} products found</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products-section">
+    <div class="container-wide">
+      <app-product-grid
+        *ngIf="paginatedProducts$ | async as products"
+        [products]="products"
+        [totalItems]="totalItems"
+        [currentPage]="currentPage"
+        [itemsPerPage]="itemsPerPage"
+        [showPagination]="false"
+        [gridColumns]="4"
+        (productClick)="viewProduct($event.id)"
+        (addToCart)="addToCart($event)"
+        (addToWishlist)="toggleWishlist($event)"
+        (addToComparison)="addToComparison($event)">
+      </app-product-grid>
+
+      <!-- No Products Message -->
+      <div class="no-products" *ngIf="(paginatedProducts$ | async)?.length === 0">
+        <div class="no-products-content">
+          <i class="fas fa-search"></i>
+          <h3>No products found</h3>
+          <p>Try adjusting your search or filter criteria</p>
+          <button class="btn btn-primary" (click)="selectedCategory = ''; searchQuery = ''; onSearch()">
+            Clear Filters
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-section" *ngIf="totalPages > 1">
+    <div class="container-wide">
+      <app-pagination
+        [currentPage]="currentPage"
+        [totalPages]="totalPages"
+        [totalItems]="totalItems"
+        [itemsPerPage]="itemsPerPage"
+        (pageChange)="onPageChange($event)">
+      </app-pagination>
+    </div>
+  </div>
+</div>

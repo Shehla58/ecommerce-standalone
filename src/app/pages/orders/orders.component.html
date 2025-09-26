@@ -1,0 +1,42 @@
+<div class="orders-container">
+  <h1>My Orders</h1>
+  
+  <div class="orders-list" *ngIf="orders.length > 0; else noOrders">
+    <div class="order-card" *ngFor="let order of orders">
+      <div class="order-header">
+        <h3>Order #{{ order.id }}</h3>
+        <span class="order-status" [class]="order.status.toLowerCase()">{{ order.status }}</span>
+      </div>
+      
+      <div class="order-items">
+        <div class="order-item" *ngFor="let item of order.items">
+          <img [src]="item.product.thumbnail" [alt]="item.product.name" class="item-image">
+          <div class="item-details">
+            <h4>{{ item.product.name }}</h4>
+            <p>Quantity: {{ item.quantity }}</p>
+            <p>Price: ${{ item.price }}</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="order-footer">
+        <div class="order-total">
+          <strong>Total: ${{ order.total.toFixed(2) }}</strong>
+        </div>
+        <div class="order-date">
+          Ordered on: {{ order.createdAt | date:'medium' }}
+        </div>
+        <div class="tracking" *ngIf="order.trackingNumber">
+          Tracking: {{ order.trackingNumber }}
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <ng-template #noOrders>
+    <div class="no-orders">
+      <h2>No orders found</h2>
+      <p>You haven't placed any orders yet.</p>
+    </div>
+  </ng-template>
+</div>

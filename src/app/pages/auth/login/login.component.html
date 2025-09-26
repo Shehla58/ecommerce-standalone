@@ -1,0 +1,98 @@
+<div class="amazon-login-container">
+  <div class="login-wrapper">
+    <!-- Amazon Logo -->
+    <div class="amazon-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="logo">
+    </div>
+
+    <!-- Login Form -->
+    <div class="login-form-container">
+      <div class="form-header">
+        <h1 class="form-title">Sign in</h1>
+      </div>
+
+      <form class="login-form" (ngSubmit)="onSubmit()" #loginForm="ngForm">
+        <div class="form-group">
+          <label for="email" class="form-label">Email or mobile phone number</label>
+          <input 
+            type="email" 
+            id="email"
+            name="email"
+            [(ngModel)]="email" 
+            class="form-input"
+            placeholder=""
+            required
+            #emailInput="ngModel"
+            [class.error]="emailInput.invalid && emailInput.touched">
+          <div class="error-message" *ngIf="emailInput.invalid && emailInput.touched">
+            <span *ngIf="emailInput.errors?.['required']">Enter your email or mobile phone number</span>
+            <span *ngIf="emailInput.errors?.['email']">Please enter a valid email address</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <div class="password-input-wrapper">
+            <input 
+              type="password" 
+              id="password"
+              name="password"
+              [(ngModel)]="password" 
+              class="form-input"
+              placeholder=""
+              required
+              #passwordInput="ngModel"
+              [class.error]="passwordInput.invalid && passwordInput.touched">
+            <button type="button" class="password-toggle" (click)="togglePasswordVisibility()">
+              <i class="fas" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
+            </button>
+          </div>
+          <div class="error-message" *ngIf="passwordInput.invalid && passwordInput.touched">
+            <span *ngIf="passwordInput.errors?.['required']">Enter your password</span>
+          </div>
+        </div>
+
+        <button 
+          type="submit" 
+          class="amazon-button amazon-button-primary"
+          [disabled]="isLoading || loginForm.invalid">
+          <span *ngIf="!isLoading">Sign in</span>
+          <span *ngIf="isLoading" class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            Signing in...
+          </span>
+        </button>
+
+        <div class="form-divider">
+          <span>New to Amazon?</span>
+        </div>
+
+        <button 
+          type="button" 
+          class="amazon-button amazon-button-secondary"
+          (click)="goToRegister()">
+          Create your Amazon account
+        </button>
+      </form>
+
+      <div class="form-footer">
+        <div class="help-links">
+          <a href="#" class="help-link">Forgot your password?</a>
+          <a href="#" class="help-link">Other issues with Sign-In</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="login-footer">
+      <div class="footer-links">
+        <a href="#" class="footer-link">Conditions of Use</a>
+        <a href="#" class="footer-link">Privacy Notice</a>
+        <a href="#" class="footer-link">Help</a>
+      </div>
+      <div class="footer-copyright">
+        © 1996-2024, Amazon.com, Inc. or its affiliates
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,304 @@
+<div class="checkout-container">
+  <!-- Premium Header Section -->
+  <div class="checkout-header">
+    <div class="header-content">
+      <div class="header-title">
+        <h1 class="gradient-text">Secure Checkout</h1>
+        <p class="header-subtitle">Complete your purchase with confidence</p>
+      </div>
+      <div class="security-badges-header">
+        <div class="security-badge">
+          <i class="fas fa-shield-alt"></i>
+          <span>SSL Secured</span>
+        </div>
+        <div class="security-badge">
+          <i class="fas fa-lock"></i>
+          <span>256-bit Encryption</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Premium Progress Steps -->
+    <div class="checkout-steps">
+      <div class="step active">
+        <div class="step-icon">
+          <i class="fas fa-truck"></i>
+        </div>
+        <div class="step-content">
+          <span class="step-title">Shipping</span>
+          <span class="step-subtitle">Delivery Details</span>
+        </div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-icon">
+          <i class="fas fa-credit-card"></i>
+        </div>
+        <div class="step-content">
+          <span class="step-title">Payment</span>
+          <span class="step-subtitle">Billing Info</span>
+        </div>
+      </div>
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="step-content">
+          <span class="step-title">Review</span>
+          <span class="step-subtitle">Confirm Order</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="checkout-content">
+    <div class="checkout-main">
+      <!-- Shipping Information -->
+      <div class="checkout-section">
+        <div class="section-header">
+          <h2>1. Shipping Information</h2>
+          <span class="required">* Required</span>
+        </div>
+        
+        <div class="form-section">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input type="text" [(ngModel)]="shippingInfo.firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input type="text" [(ngModel)]="shippingInfo.lastName" name="lastName" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" [(ngModel)]="shippingInfo.email" name="email" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" [(ngModel)]="shippingInfo.phone" name="phone" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Street Address *</label>
+            <input type="text" [(ngModel)]="shippingInfo.address" name="address" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Apartment, suite, etc. (optional)</label>
+            <input type="text" [(ngModel)]="shippingInfo.apartment" name="apartment">
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>City *</label>
+              <input type="text" [(ngModel)]="shippingInfo.city" name="city" required>
+            </div>
+            <div class="form-group">
+              <label>State *</label>
+              <select [(ngModel)]="shippingInfo.state" name="state" required>
+                <option value="">Select State</option>
+                <option value="CA">California</option>
+                <option value="NY">New York</option>
+                <option value="TX">Texas</option>
+                <option value="FL">Florida</option>
+                <option value="IL">Illinois</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ZIP Code *</label>
+              <input type="text" [(ngModel)]="shippingInfo.zip" name="zip" required>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shipping Method -->
+      <div class="checkout-section">
+        <div class="section-header">
+          <h2>2. Shipping Method</h2>
+        </div>
+        
+        <div class="shipping-options">
+          <div class="shipping-option" *ngFor="let method of shippingMethods">
+            <label class="shipping-option-label">
+              <input type="radio" 
+                     [(ngModel)]="selectedShippingMethod" 
+                     [value]="method.id" 
+                     (change)="onShippingMethodChange()"
+                     name="shippingMethod">
+              <div class="shipping-option-content">
+                <div class="shipping-option-header">
+                  <span class="shipping-name">{{ method.name }}</span>
+                  <span class="shipping-price" *ngIf="method.price > 0">${{ method.price.toFixed(2) }}</span>
+                  <span class="shipping-price" *ngIf="method.price === 0">FREE</span>
+                </div>
+                <div class="shipping-days">{{ method.days }}</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Information -->
+      <div class="checkout-section">
+        <div class="section-header">
+          <h2>3. Payment Method</h2>
+        </div>
+        
+        <div class="payment-methods">
+          <div class="payment-method" *ngFor="let method of paymentMethods">
+            <label class="payment-method-label">
+              <input type="radio" 
+                     [(ngModel)]="selectedPaymentMethod" 
+                     [value]="method.id" 
+                     name="paymentMethod">
+              <div class="payment-method-content">
+                <span class="payment-icon">{{ method.icon }}</span>
+                <span class="payment-name">{{ method.name }}</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="payment-form" *ngIf="selectedPaymentMethod === 'card'">
+          <div class="form-group">
+            <label>Card Number *</label>
+            <input type="text" [(ngModel)]="paymentInfo.cardNumber" name="cardNumber" 
+                   placeholder="1234 5678 9012 3456" maxlength="19" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry Date *</label>
+              <input type="text" [(ngModel)]="paymentInfo.expiryDate" name="expiryDate" 
+                     placeholder="MM/YY" maxlength="5" required>
+            </div>
+            <div class="form-group">
+              <label>CVV *</label>
+              <input type="text" [(ngModel)]="paymentInfo.cvv" name="cvv" 
+                     placeholder="123" maxlength="4" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Name on Card *</label>
+            <input type="text" [(ngModel)]="paymentInfo.nameOnCard" name="nameOnCard" required>
+          </div>
+
+          <div class="billing-address">
+            <h3>Billing Address</h3>
+            <label class="checkbox-label">
+              <input type="checkbox" [(ngModel)]="paymentInfo.billingAddress.sameAsShipping" 
+                     (change)="onBillingAddressChange()">
+              Same as shipping address
+            </label>
+            
+            <div class="billing-form" *ngIf="!paymentInfo.billingAddress.sameAsShipping">
+              <div class="form-group">
+                <label>Address *</label>
+                <input type="text" [(ngModel)]="paymentInfo.billingAddress.address" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>City *</label>
+                  <input type="text" [(ngModel)]="paymentInfo.billingAddress.city" required>
+                </div>
+                <div class="form-group">
+                  <label>State *</label>
+                  <input type="text" [(ngModel)]="paymentInfo.billingAddress.state" required>
+                </div>
+                <div class="form-group">
+                  <label>ZIP *</label>
+                  <input type="text" [(ngModel)]="paymentInfo.billingAddress.zip" required>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promo Code -->
+      <div class="checkout-section">
+        <div class="section-header">
+          <h2>4. Promo Code</h2>
+        </div>
+        
+        <div class="promo-section">
+          <div class="promo-input">
+            <input type="text" #promoCode placeholder="Enter promo code" class="promo-field">
+            <button type="button" (click)="applyPromoCode(promoCode.value)" class="apply-btn">Apply</button>
+          </div>
+          <div class="promo-hint">Try: WELCOME10 for 10% off</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Order Summary -->
+    <div class="order-summary">
+      <div class="summary-header">
+        <h2>Order Summary</h2>
+        <span class="item-count">{{ cartItems.length }} item(s)</span>
+      </div>
+      
+      <div class="order-items">
+        <div class="order-item" *ngFor="let item of cartItems">
+          <img [src]="item.imageUrl" [alt]="item.name" class="item-image">
+          <div class="item-details">
+            <h4>{{ item.name }}</h4>
+            <div class="item-meta">
+              <span>Qty: {{ item.quantity }}</span>
+              <span class="item-price">${{ (item.price * item.quantity).toFixed(2) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="order-totals">
+        <div class="total-line">
+          <span>Subtotal</span>
+          <span>${{ subtotal.toFixed(2) }}</span>
+        </div>
+        <div class="total-line">
+          <span>Shipping</span>
+          <span *ngIf="shipping > 0">${{ shipping.toFixed(2) }}</span>
+          <span *ngIf="shipping === 0">FREE</span>
+        </div>
+        <div class="total-line">
+          <span>Tax</span>
+          <span>${{ tax.toFixed(2) }}</span>
+        </div>
+        <div class="total-line discount" *ngIf="discount > 0">
+          <span>Discount</span>
+          <span>-${{ discount.toFixed(2) }}</span>
+        </div>
+        <div class="total-line final-total">
+          <span>Total</span>
+          <span>${{ total.toFixed(2) }}</span>
+        </div>
+      </div>
+      
+      <button class="place-order-btn" 
+              (click)="placeOrder()" 
+              [disabled]="isProcessing || cartItems.length === 0">
+        <span *ngIf="!isProcessing">Place Order</span>
+        <span *ngIf="isProcessing">Processing...</span>
+      </button>
+      
+      <div class="security-badges">
+        <div class="security-badge">
+          <span class="badge-icon">🔒</span>
+          <span>Secure Checkout</span>
+        </div>
+        <div class="security-badge">
+          <span class="badge-icon">🛡️</span>
+          <span>SSL Protected</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

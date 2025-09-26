@@ -1,0 +1,82 @@
+<div class="pagination-container" *ngIf="totalPages > 1">
+  <!-- Items per page selector -->
+  <div class="items-per-page" *ngIf="showItemsInfo">
+    <span class="items-info">
+      Showing {{ startItem }}-{{ endItem }} of {{ totalItems }} results
+    </span>
+    <div class="items-per-page-selector">
+      <label for="itemsPerPage">Show:</label>
+      <select 
+        id="itemsPerPage"
+        [value]="itemsPerPage" 
+        (change)="onItemsPerPageChange(+$event.target.value)"
+        class="items-select">
+        <option *ngFor="let option of getItemsPerPageOptions()" [value]="option">
+          {{ option }}
+        </option>
+      </select>
+      <span>per page</span>
+    </div>
+  </div>
+
+  <!-- Pagination controls -->
+  <div class="pagination-controls">
+    <!-- First page button -->
+    <button 
+      *ngIf="showFirstLast && canGoPrevious()"
+      (click)="goToFirstPage()"
+      class="pagination-btn first-btn"
+      title="First page">
+      <i class="fas fa-angle-double-left"></i>
+    </button>
+
+    <!-- Previous page button -->
+    <button 
+      *ngIf="showPrevNext && canGoPrevious()"
+      (click)="goToPreviousPage()"
+      class="pagination-btn prev-btn"
+      title="Previous page">
+      <i class="fas fa-angle-left"></i>
+      <span>Previous</span>
+    </button>
+
+    <!-- Page numbers -->
+    <div class="page-numbers" *ngIf="showPageNumbers">
+      <button 
+        *ngFor="let page of visiblePages"
+        (click)="!isEllipsis(page) && goToPage(page)"
+        [class]="'pagination-btn page-btn ' + (page === currentPage ? 'active' : '') + (isEllipsis(page) ? ' ellipsis' : '')"
+        [disabled]="isEllipsis(page)"
+        [title]="isEllipsis(page) ? '' : 'Go to page ' + page">
+        <span *ngIf="!isEllipsis(page)">{{ page }}</span>
+        <span *ngIf="isEllipsis(page)">...</span>
+      </button>
+    </div>
+
+    <!-- Next page button -->
+    <button 
+      *ngIf="showPrevNext && canGoNext()"
+      (click)="goToNextPage()"
+      class="pagination-btn next-btn"
+      title="Next page">
+      <span>Next</span>
+      <i class="fas fa-angle-right"></i>
+    </button>
+
+    <!-- Last page button -->
+    <button 
+      *ngIf="showFirstLast && canGoNext()"
+      (click)="goToLastPage()"
+      class="pagination-btn last-btn"
+      title="Last page">
+      <i class="fas fa-angle-double-right"></i>
+    </button>
+  </div>
+
+  <!-- Page info -->
+  <div class="page-info" *ngIf="showItemsInfo">
+    <span class="page-text">
+      Page {{ currentPage }} of {{ totalPages }}
+    </span>
+  </div>
+</div>

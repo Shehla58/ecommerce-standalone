@@ -1,0 +1,91 @@
+<div class="demo-container">
+  <!-- Demo Header -->
+  <section class="demo-header">
+    <div class="demo-content">
+      <h1 class="demo-title">ShopEasy Demo</h1>
+      <p class="demo-subtitle">Experience our fully functional e-commerce platform</p>
+      <div class="demo-stats">
+        <div class="stat-item">
+          <div class="stat-number">1000+</div>
+          <div class="stat-label">Products</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Categories</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Features -->
+  <section class="demo-features">
+    <div class="section-header">
+      <h2 class="section-title">Key Features</h2>
+      <p class="section-subtitle">Everything you need for a complete shopping experience</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let feature of features">
+        <div class="feature-icon">
+          <i [class]="feature.icon"></i>
+        </div>
+        <h3 class="feature-title">{{ feature.title }}</h3>
+        <p class="feature-description">{{ feature.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Demo -->
+  <section class="interactive-demo">
+    <div class="section-header">
+      <h2 class="section-title">Try It Out</h2>
+      <p class="section-subtitle">Test our features with real products</p>
+    </div>
+    <div class="demo-products" *ngIf="demoProducts$ | async as products">
+      <div class="demo-product-card" *ngFor="let product of products.slice(0, 4)">
+        <div class="product-image">
+          <img [src]="product.thumbnail" [alt]="product.name">
+          <div class="product-badges">
+            <span class="badge new" *ngIf="product.isNew">NEW</span>
+            <span class="badge sale" *ngIf="product.isOnSale">SALE</span>
+          </div>
+        </div>
+        <div class="product-info">
+          <h4 class="product-name">{{ product.name }}</h4>
+          <div class="product-price">${{ product.price.toFixed(2) }}</div>
+          <div class="product-actions">
+            <button class="btn btn-primary" (click)="addToCart(product)">
+              <i class="fas fa-cart-plus"></i>
+              Add to Cart
+            </button>
+            <button class="btn btn-secondary" (click)="addToWishlist(product)">
+              <i class="fas fa-heart"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Actions -->
+  <section class="demo-actions">
+    <div class="action-buttons">
+      <button class="btn btn-primary btn-large" (click)="startShopping()">
+        <i class="fas fa-shopping-bag"></i>
+        Start Shopping
+      </button>
+      <button class="btn btn-secondary btn-large" (click)="viewProducts()">
+        <i class="fas fa-th-large"></i>
+        Browse Products
+      </button>
+      <button class="btn btn-outline btn-large" (click)="viewCart()">
+        <i class="fas fa-shopping-cart"></i>
+        View Cart
+      </button>
+    </div>
+  </section>
+</div>
+
